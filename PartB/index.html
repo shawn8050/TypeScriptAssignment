@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Inventory Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-900 text-white min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-slate-800 p-6 border-b border-slate-700">
+        <h1 class="text-3xl font-bold text-indigo-400">
+            Product Inventory Manager
+        </h1>
+        <p class="text-slate-400 mt-1">
+            Manage your products, stock and discounts
+        </p>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-6">
+
+        <!-- Dashboard Statistics -->
+        <h2 class="text-xl font-bold mb-4">Inventory Overview</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+
+            <div class="bg-slate-800 p-5 rounded-xl">
+                <p class="text-slate-400">Total Products</p>
+                <h2 id="totalProducts" class="text-3xl font-bold text-indigo-400 mt-2">0</h2>
+            </div>
+
+            <div class="bg-slate-800 p-5 rounded-xl">
+                <p class="text-slate-400">In Stock</p>
+                <h2 id="availableProducts" class="text-3xl font-bold text-green-400 mt-2">0</h2>
+            </div>
+
+            <div class="bg-slate-800 p-5 rounded-xl">
+                <p class="text-slate-400">Out of Stock</p>
+                <h2 id="outOfStock" class="text-3xl font-bold text-red-400 mt-2">0</h2>
+            </div>
+
+            <div class="bg-slate-800 p-5 rounded-xl">
+                <p class="text-slate-400">Inventory Value</p>
+                <h2 id="totalValue" class="text-3xl font-bold text-blue-400 mt-2">₹0</h2>
+            </div>
+
+        </div>
+
+        <!-- Add Product Form -->
+        <section class="bg-slate-800 p-6 rounded-xl mb-8">
+
+            <h2 id="formTitle" class="text-xl font-bold mb-5">
+                Add New Product
+            </h2>
+
+            <form id="productForm">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <div>
+                        <label class="block mb-2">Product ID</label>
+                        <input type="number" id="productId"
+                            placeholder="Enter product ID" required min="1"
+                            class="w-full bg-slate-900 border border-slate-600 p-3 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block mb-2">Product Name</label>
+                        <input type="text" id="productName"
+                            placeholder="Enter product name" required
+                            class="w-full bg-slate-900 border border-slate-600 p-3 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block mb-2">Price (₹)</label>
+                        <input type="number" id="price"
+                            placeholder="Enter price" required min="0" step="0.01"
+                            class="w-full bg-slate-900 border border-slate-600 p-3 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block mb-2">Tags</label>
+                        <input type="text" id="tags"
+                            placeholder="Electronics, Computer"
+                            class="w-full bg-slate-900 border border-slate-600 p-3 rounded-lg">
+                    </div>
+
+                </div>
+
+                <div class="mt-5 flex items-center gap-2">
+                    <input type="checkbox" id="inStock" checked
+                        class="w-5 h-5 accent-indigo-500">
+                    <label for="inStock">In Stock</label>
+                </div>
+
+                <div class="flex gap-3 mt-5">
+                    <button type="submit" id="submitButton"
+                        class="bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-lg font-semibold">
+                        + Add Product
+                    </button>
+
+                    <button type="button" id="cancelEdit"
+                        class="hidden bg-slate-600 px-6 py-3 rounded-lg">
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Product List -->
+        <section class="bg-slate-800 p-6 rounded-xl">
+
+            <h2 class="text-xl font-bold mb-5">Product List</h2>
+
+            <!-- Search and Filter -->
+            <div class="flex flex-wrap gap-3 mb-5">
+
+                <input type="text" id="searchInput"
+                    placeholder="Search products..."
+                    class="flex-1 bg-slate-900 border border-slate-600 p-3 rounded-lg">
+
+                <select id="stockFilter"
+                    class="bg-slate-900 border border-slate-600 p-3 rounded-lg">
+                    <option value="all">All Products</option>
+                    <option value="available">In Stock</option>
+                    <option value="unavailable">Out of Stock</option>
+                </select>
+
+            </div>
+
+            <!-- Discount -->
+            <div class="flex flex-wrap gap-3 mb-5">
+
+                <input type="number" id="discountPercent"
+                    value="10" min="0" max="100"
+                    class="w-24 bg-slate-900 border border-slate-600 p-3 rounded-lg">
+
+                <button id="applyDiscount"
+                    class="bg-green-600 hover:bg-green-700 px-5 py-3 rounded-lg">
+                    Apply Discount (%)
+                </button>
+
+            </div>
+
+            <!-- Product Table -->
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-left">
+
+                    <thead class="bg-slate-700 text-slate-300">
+                        <tr>
+                            <th class="p-3">ID</th>
+                            <th class="p-3">Product Name</th>
+                            <th class="p-3">Price</th>
+                            <th class="p-3">Tags</th>
+                            <th class="p-3">Stock Status</th>
+                            <th class="p-3">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productTable"></tbody>
+
+                </table>
+
+                <p id="emptyMessage" class="text-center text-slate-400 p-6">
+                    No products available
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="text-center text-slate-400 p-6 mt-5">
+        Product Inventory Manager | TypeScript Assignment
+    </footer>
+
+    <script src="./dist/app.js" defer></script>
+
+</body>
+</html>

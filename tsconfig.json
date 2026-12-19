@@ -1,0 +1,10 @@
+{
+    "compilerOptions": {
+        "target": "ES2020",
+        "strict": true,
+        "outDir": "./dist",
+        "module": "CommonJS"
+    },
+    "include": ["*.ts"],
+    "exclude": ["node_modules", "dist"]
+}
